@@ -143,7 +143,7 @@ export const dictionary = {
                 },
                 {
                     id: 3,
-                    name: "UKM Badminton",
+                    name: "Badminton Club",
                     role: "Equipment Team Member",
                     desc: "Assisting in the maintenance and management of sports equipment.",
                     period: "Dec 2023 — Jul 2024",
