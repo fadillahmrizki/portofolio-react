@@ -1,21 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { db } from '../firebase';
-import { doc, onSnapshot } from 'firebase/firestore';
 import FadeIn from './FadeIn';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Hero() {
     const { t } = useLanguage();
-    const [photoUrl, setPhotoUrl] = useState('');
-
-    useEffect(() => {
-        const unsub = onSnapshot(doc(db, "profile", "main"), (docSnap) => {
-            if (docSnap.exists() && docSnap.data().photoUrl) {
-                setPhotoUrl(docSnap.data().photoUrl);
-            }
-        });
-        return () => unsub();
-    }, []);
 
     return (
         <FadeIn delay={0.1}>
@@ -62,19 +49,13 @@ export default function Hero() {
                         </div>
                     </div>
 
-                    {/* Foto Profil Dinamis */}
+                    {/* Foto Profil dari Folder Public */}
                     <div className="shrink-0 flex justify-center items-center">
-                        {photoUrl ? (
-                            <img
-                                src="/poto_kemeja.jpeg"
-                                alt="Foto Profil"
-                                className="w-48 h-48 md:w-60 md:h-60 lg:w-64 lg:h-64 rounded-2xl object-cover shadow-md border-4 border-slate-100 dark:border-slate-800"
-                            />
-                        ) : (
-                            <div className="w-48 h-48 md:w-60 md:h-60 lg:w-64 lg:h-64 rounded-2xl bg-[#0080FF] text-white flex items-center justify-center font-bold text-5xl md:text-6xl shadow-md border-4 border-slate-100 dark:border-slate-800">
-                                RF
-                            </div>
-                        )}
+                        <img
+                            src="/poto_kemeja.png"
+                            alt="Foto Profil"
+                            className="w-48 h-48 md:w-60 md:h-60 lg:w-64 lg:h-64 rounded-2xl object-cover shadow-md border-4 border-slate-100 dark:border-slate-800"
+                        />
                     </div>
 
                 </div>
